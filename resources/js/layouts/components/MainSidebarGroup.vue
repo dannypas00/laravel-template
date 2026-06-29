@@ -1,10 +1,10 @@
 <template>
   <SidebarContent>
     <SidebarGroup>
-      <SidebarGroupLabel>Files</SidebarGroupLabel>
+      <SidebarGroupLabel>Main</SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
-          <SidebarMenuItem v-for="(value, label) in routeMap">
+          <SidebarMenuItem v-for="(value, label) in routeMap" :key="label">
             <SidebarMenuButton
               as-child
               :is-active="
@@ -43,8 +43,8 @@ const routeMap: Record<
   { match: RegExp; route: RouteDefinition<'get'>; icon: LucideIcon }
 > = {
   Home: {
-    match: /web\.creator\.home.*/,
-    route: web.creator.home.get(),
+    match: /web\.home.*/,
+    route: web.home.get(),
     icon: Home,
   },
 };

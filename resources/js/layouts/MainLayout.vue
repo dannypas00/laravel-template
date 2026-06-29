@@ -1,13 +1,13 @@
 <template>
   <SidebarProvider>
     <Sidebar>
-      <CreatorSidebarHeader />
+      <MainSidebarHeader />
 
-      <CreatorSidebarGroup />
+      <MainSidebarGroup />
 
       <SidebarFooter>
         <div class="flex justify-end">
-          <CreatorAuthFlyout/>
+          <MainAuthFlyout/>
         </div>
       </SidebarFooter>
 
@@ -26,7 +26,7 @@
           </div>
         </div>
       </header>
-      
+
       <div class="p-4 pt-0">
         <slot />
       </div>
@@ -43,7 +43,7 @@ import {
   SidebarRail,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
-import CreatorSidebarHeader from './components/CreatorSidebarHeader.vue';
-import CreatorSidebarGroup from './components/CreatorSidebarGroup.vue';
-import CreatorAuthFlyout from '@/layouts/components/CreatorAuthFlyout.vue';
+import MainSidebarHeader from './components/MainSidebarHeader.vue';
+import MainSidebarGroup from './components/MainSidebarGroup.vue';
+import MainAuthFlyout from '@/layouts/components/MainAuthFlyout.vue';
 </script>

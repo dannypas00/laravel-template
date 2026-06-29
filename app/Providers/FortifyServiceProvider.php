@@ -37,7 +37,7 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        RedirectIfAuthenticated::redirectUsing(fn () => route('web.creator.home'));
+        RedirectIfAuthenticated::redirectUsing(fn () => route('web.home'));
 
         Fortify::createUsersUsing(CreateNewUser::class);
         Fortify::updateUserProfileInformationUsing(UpdateUserProfileInformation::class);

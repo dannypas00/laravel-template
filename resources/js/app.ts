@@ -1,17 +1,15 @@
+import MainLayout from '@/layouts/MainLayout.vue';
 import { createInertiaApp } from '@inertiajs/vue3';
 import '../css/app.css';
 import AuthLayout from './layouts/AuthLayout.vue';
-import CreatorLayout from './layouts/CreatorLayout.vue';
 
-createInertiaApp({
+void createInertiaApp({
   layout: (name) => {
     switch (name.split('/')[0]) {
-      case 'Creator':
-        return CreatorLayout;
       case 'Auth':
         return AuthLayout;
       default:
-        return null;
+        return MainLayout;
     }
   },
   defaults: {
