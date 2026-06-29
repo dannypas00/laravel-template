@@ -5,25 +5,31 @@
 .env.production
 .phpactor.json
 .phpunit.result.cache
-/.fleet
+/.codex
+/.cursor/
 /.idea
 /.nova
 /.phpunit.cache
 /.vscode
 /.zed
 /auth.json
-/bootstrap/ssr
 /node_modules
 /public/build
+/public/fonts-manifest.dev.json
 /public/hot
 /public/storage
 /storage/*.key
 /storage/pail
 /vendor
+_ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
 
-**/caddy
-frankenphp
-frankenphp-worker.php
+# SSR
+bootstrap/ssr
+
+# Wayfinder routes
+resources/js/wayfinder
+resources/js/actions
+resources/js/routes

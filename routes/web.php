@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-Route::middleware('auth')->group(function () {
-    require __DIR__ . '/authenticated/root.php';
+Route::prefix('auth')->middleware('guest:web')->group(static function (): void {
+    include_once __DIR__.'/auth.php';
 });
 
-require __DIR__ . '/unauthenticated/views.php';
-require __DIR__ . '/auth.php';
+Route::prefix('creator')->middleware('auth:web')->group(static function (): void {
+    include_once __DIR__.'/creator/creator.php';
+});
