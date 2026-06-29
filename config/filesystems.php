@@ -14,7 +14,6 @@ return [
     */
 
     'default' => env('FILESYSTEM_DISK', 'local'),
-    'catalogue' => env('FILESYSTEM_CATALOGUE', 'weed_catalogue'),
     'users' => env('FILESYSTEM_CATALOGUE', 'weed_users'),
 
     /*
@@ -55,19 +54,6 @@ return [
             'secret' => 'secret',
             'region' => null,
             'bucket' => 'users',
-            'url' => null,
-            'endpoint' => 'weed:8333',
-            'use_path_style_endpoint' => false,
-            'throw' => true,
-            'report' => false,
-        ],
-
-        'weed_catalogue' => [
-            'driver' => 's3',
-            'key' => 'admin',
-            'secret' => 'secret',
-            'region' => null,
-            'bucket' => 'catalogue',
             'url' => null,
             'endpoint' => 'weed:8333',
             'use_path_style_endpoint' => false,

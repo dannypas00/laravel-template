@@ -22,20 +22,20 @@ x-function-php: &php
 services:
   db:
     <<: *base
-    container_name: file-catalogue-db
+    container_name: laravel-template-db
     image: mariadb:latest
     user: root
     ports:
       - '${DB_PORT:-3306}:${DB_PORT:-3306}'
     environment:
       MARIADB_ROOT_PASSWORD: ${DB_PASSWORD:-web}
-      MARIADB_DATABASE: file-catalogue
+      MARIADB_DATABASE: laravel-template
     volumes:
       - mariadb:/var/lib/mariadb/
 
   redis:
     <<: *base
-    container_name: file-catalogue-redis
+    container_name: laravel-template-redis
     image: redis:latest
     command:
       - redis-server
@@ -47,14 +47,14 @@ services:
 
   php:
     <<: *php
-    container_name: file-catalogue-php
+    container_name: laravel-template-php
     command:
       - sleep
       - infinity
 
   node:
     <<: *php
-    container_name: file-catalogue-node
+    container_name: laravel-template-node
     ports:
       - 5174:5174
     working_dir: /app
@@ -68,7 +68,7 @@ services:
 
   #  horizon:
   #    <<: *php
-  #    container_name: file-catalogue-horizon
+  #    container_name: laravel-template-horizon
   #    depends_on:
   #      - redis
   #      - db
@@ -79,7 +79,7 @@ services:
   #
   #  reverb:
   #    <<: *php
-  #    container_name: file-catalogue-reverb
+  #    container_name: laravel-template-reverb
   #    command:
   #      - php
   #      - artisan
@@ -92,7 +92,7 @@ services:
 
   php-fpm:
     <<: *php
-    container_name: file-catalogue-fpm
+    container_name: laravel-template-fpm
     build:
       dockerfile: .docker/local/php-fpm.Dockerfile
       context: .
@@ -106,7 +106,7 @@ services:
 
   nginx:
     <<: *base
-    container_name: file-catalogue-nginx
+    container_name: laravel-template-nginx
     image: nginx
     user: root
     depends_on:
@@ -119,7 +119,7 @@ services:
 
   mailpit:
     <<: *base
-    container_name: file-catalogue-mailpit
+    container_name: laravel-template-mailpit
     image: axllent/mailpit:latest
     ports:
       # SMTP port
@@ -129,7 +129,7 @@ services:
 
   weed:
     <<: *base
-    container_name: file-catalogue-weed
+    container_name: laravel-template-weed
     image: chrislusf/seaweedfs
     environment:
       AWS_ACCESS_KEY_ID: admin
@@ -140,7 +140,7 @@ services:
       - mini
       - -dir=/data
       - -ip.bind=0.0.0.0
-      - -bucket=catalogue,users
+      - -bucket=users
     ports:
       # Admin UI
       - 23646:23646

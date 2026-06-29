@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'File catalogue'),
+    'name' => env('APP_NAME', 'Laravel Template'),
 
     /*
     |--------------------------------------------------------------------------

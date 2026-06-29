@@ -111,7 +111,7 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'file-catalogue@localhost'),
+        'address' => env('MAIL_FROM_ADDRESS', 'laravel-template@localhost'),
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'File Catalogue')),
     ],
 
